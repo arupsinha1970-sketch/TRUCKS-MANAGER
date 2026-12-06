@@ -1,0 +1,17 @@
+// Signs every debug build with the same key (debug.keystore in the project folder),
+// so a new APK always installs over the old one and keeps your data.
+android {
+    signingConfigs {
+        truck {
+            storeFile file('../../debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.truck
+        }
+    }
+}

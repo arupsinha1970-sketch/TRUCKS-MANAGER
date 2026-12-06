@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road Sale Truck Manager</title>
+<script src="xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1b2d;--mut:#64748b;--line:#e3e8ef;--side:#0f1b2d;--pri:#0e7490;--amber:#f59e0b;--red:#d92d20;--grn:#12805c;--hd:#f1f5f9;--r:12px;--sh:0 1px 2px rgba(15,27,45,.06),0 4px 16px rgba(15,27,45,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b121b;--card:#131d29;--ink:#e8eef5;--mut:#8b9bad;--line:#243242;--side:#080e15;--pri:#22b8d6;--red:#ff8a80;--grn:#4fd1a1;--hd:#1a2736}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{margin:0;letter-spacing:-.01em}h2{font-size:18px;margin-bottom:12px}h3{font-size:15px}
+header{position:sticky;top:0;z-index:5;min-height:calc(64px + env(safe-area-inset-top,0px));background:var(--side);color:#fff;padding:env(safe-area-inset-top,0px) 20px 0;display:flex;align-items:center;gap:12px}
+header img{height:40px;border-radius:8px;background:#fff;padding:2px}header h1{font-size:19px;font-weight:700}
+nav{position:fixed;left:0;top:64px;bottom:0;width:210px;background:var(--side);padding:8px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+nav button{border:0;background:none;color:#aebbcb;padding:10px 14px;cursor:pointer;font:inherit;font-weight:600;text-align:left;border-radius:10px}
+nav button:hover{background:rgba(255,255,255,.07);color:#fff}nav button.on{background:var(--amber);color:#0f1b2d}
+main{margin-left:210px;padding:22px;max-width:1500px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+button.b{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font:inherit;font-weight:600;margin:14px 8px 0 0}
+button.b.s{background:transparent;color:var(--ink);border:1px solid var(--line)}button.x{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-weight:600}
+.w{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 11px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}th{background:var(--hd);font-weight:700;color:var(--mut);font-size:12px}
+tbody tr:hover td,table>tr:hover td{background:var(--hd)}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}tfoot td{font-weight:700;background:var(--hd)}
+.pv{background:var(--hd);border-radius:10px;border-left:4px solid var(--amber);padding:10px 14px;margin-top:14px}
+.red{color:var(--red)}.grn{color:var(--grn)}.hide{display:none}.rh{display:none}
+@media(max-width:860px){nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:8px}nav button{white-space:nowrap}main{margin-left:0;padding:12px}input,select,textarea{font-size:16px}.g{grid-template-columns:1fr 1fr}header h1{font-size:16px}}
+@media(max-width:420px){.g{grid-template-columns:1fr}}
+textarea{resize:vertical}button.x{padding:7px 11px;border:1px solid var(--line);border-radius:8px;margin-left:5px;background:var(--card)}button.x:not([style]){color:var(--red)}.act th:last-child,.act td:last-child{position:sticky;right:0;background:var(--card);box-shadow:-8px 0 8px -8px rgba(0,0,0,.35)}.act th:last-child{background:var(--hd)}.act tfoot td:last-child{background:var(--hd)}.toast{display:none;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grn);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:90vw;text-align:center}button.b.d{background:transparent;color:var(--red);border:1px solid var(--red)}.tg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--hd);color:var(--mut)}.tg.a{color:var(--grn)}.tg.r{color:var(--amber)}.tg.s{color:var(--red)}.chips button.b{margin:0 8px 8px 0}.note{color:var(--mut);font-size:12px;margin:10px 0 0}
+@media print{header,nav,.np,button{display:none!important}main{margin:0;padding:0}.rh{display:block;margin-bottom:8px}.rh img{height:50px}body{background:#fff;color:#000}.card{border:0;box-shadow:none;padding:0}.w{border:0}}
+</style></head><body>
+<header><img id="lg" class="hide" alt=""><h1 id="fn">Road Sale Truck Manager</h1></header>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+const K='truckmgr_v1';
+const DEF=()=>({firm:{name:'',logo:''},trucks:[],challans:[],pays:[],exps:[],tyres:[],tsv:[],set:{shortRate:4000,tol:0.05},lastBackup:''});
+let D=DEF();
+function fix(){D=Object.assign(DEF(),D&&typeof D=='object'?D:{});['trucks','challans','pays','exps','tyres','tsv'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});D.firm=Object.assign({name:'',logo:''},D.firm||{});D.set=Object.assign({shortRate:4000,tol:0.05},D.set||{});D.trucks.forEach(t=>{if(!t.docs)t.docs={}})}
+try{const s=localStorage.getItem(K);if(s)D=JSON.parse(s)}catch(e){}
+fix();
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
+/* Capacitor helpers (work only inside the Android app; harmless in a browser) */
+const native=()=>{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())};
+const pref=()=>native()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;
+let warned=false;
+const save=()=>{let s='';try{s=JSON.stringify(D);localStorage.setItem(K,s)}catch(e){if(!warned){warned=true;alert('Could not save data on this device (storage full or blocked). Export a backup now.')}}
+ try{const P=pref();if(P&&s)P.set({key:K,value:s})}catch(e){}};
+const $=i=>document.getElementById(i),n=v=>parseFloat(v)||0;
+const f=v=>n(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DOCS=['Insurance','Permit','Fitness','Pollution','Tax'],CATS=[...DOCS,'Maintenance','Driver Salary','Helper Salary','Other'];
+const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>ymd(new Date());
+const dmy=d=>d?d.split('-').reverse().join('-'):'';
+const T=id=>D.trucks.find(t=>t.id==id)||{};
+const TPOS=['Front','Rear','Stepney'],TST=['Active','Retread','Scrap'];
+const sum=a=>a.reduce((s,x)=>s+n(x.amt),0);
+/* Tyre expenses are DERIVED from D.tyres, so edit/delete of a tyre always updates Main Expenses automatically */
+const tyreExps=()=>[...D.tyres.map(y=>({id:'ty_'+y.id,truck:y.truck,date:y.date||'',cat:'Tyre',amt:n(y.rate),note:'Tyre fitted '+(y.serial||'')+(y.pos?' ('+y.pos+')':''),auto:true,tid:y.id})),...D.tsv.map(s=>{const y=D.tyres.find(x=>x.id==s.tyre)||{};return{id:'ts_'+s.id,truck:s.truck,date:s.date||'',cat:'Tyre',amt:n(s.cost),note:'Tyre '+s.type+' '+(y.serial||'')+(s.note?' - '+s.note:''),auto:true,tid:s.tyre}})].filter(x=>x.amt);
+const tyreSum=id=>({c:D.tyres.filter(y=>y.truck==id).length,cost:sum(tyreExps().filter(x=>x.truck==id))});
+const allExps=()=>[...D.exps,...tyreExps()];
+function calc(c){const d=n(c.lq)-n(c.uq),sh=d>n(D.set.tol)?+d.toFixed(3):0,sa=sh*n(c.sr??D.set.shortRate);
+ const hsd=n(c.hl)&&n(c.hp)?n(c.hl)*n(c.hp):n(c.ha),tot=n(c.uq)*n(c.dr);
+ return{sh,sa,hsd,tot,bal:tot-n(c.cr)-n(c.adv)-hsd-sa+n(c.toll)}}
+function opts(a,v,k='id',l='no'){return a.map(x=>`<option value="${E(x[k])}" ${x[k]==v?'selected':''}>${E(x[l])}</option>`).join('')}
+function inp(id,lb,t='text',v='',x=''){return `<div><label>${lb}</label><input id="${id}" type="${t}" value="${E(v)}" ${x}></div>`}
+function tbl(h,rows,foot){return `<div class="w"><table class="${h[h.length-1]===''?'act':''}"><tr>${h.map(x=>`<th ${/^>/.test(x)?'class=r':''}>${x.replace(/^>/,'')}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan=${h.length}>No entries yet.</td></tr>`}${foot?`<tfoot>${foot}</tfoot>`:''}</table></div>`}
+function head(){$('fn').textContent=D.firm.name||'Road Sale Truck Manager';const l=$('lg');l.src=D.firm.logo||'';l.classList.toggle('hide',!D.firm.logo)}
+const TABS={Firm,Trucks,Profile,Tyres,Challans,Payments,Expenses,Reports,Data},LB={Profile:'Truck Profile',Tyres:'All Tyres'};let cur='Firm';
+function go(t){cur=t;$('nav').innerHTML=Object.keys(TABS).map(k=>`<button class="${k==t?'on':''}" onclick="go('${k}')">${LB[k]||k}</button>`).join('');head();TABS[t]();scrollTo(0,0)}
+/* FIRM */
+function Firm(){$('m').innerHTML=`<div class="card"><h2>Firm details</h2><div class="g">${inp('fname','Firm name','text',D.firm.name)}${inp('sr','Short rate per MT (Rs)','number',D.set.shortRate)}${inp('tol','Short applies when difference is more than (MT)','number',D.set.tol,'step=0.01')}<div><label>Logo</label><input type="file" id="logo" accept="image/*"></div></div><button class="b" onclick="saveFirm()">Save firm</button><button class="b s" onclick="D.firm.logo='';save();head();toast('Logo removed')">Remove logo</button></div>`;
+ $('logo').onchange=e=>{const r=new FileReader();r.onload=()=>{D.firm.logo=r.result;save();head()};r.readAsDataURL(e.target.files[0])}}
+function saveFirm(){D.firm.name=$('fname').value;D.set.shortRate=n($('sr').value);D.set.tol=n($('tol').value);save();head();toast('Firm details saved')}
+/* TRUCKS */
+function Trucks(){const now=today(),soon=ymd(new Date(Date.now()+30*864e5));
+ $('m').innerHTML=`<div class="card"><h2>Truck and driver</h2><input type="hidden" id="tid"><div class="g">${inp('tno','Truck number')}${inp('town','Owner name')}${inp('dn','Driver name')}${inp('dl','Licence number')}${inp('dm','Driver mobile')}${inp('ds','Driver salary / month','number')}${inp('hs','Helper salary / month','number')}</div><label style="margin-top:8px">Driver address</label><input id="da"><h3 style="margin-top:12px">Paper work valid upto</h3><div class="g">${DOCS.map(d=>inp('v_'+d,d,'date')).join('')}</div><button class="b" onclick="addTruck()">Save truck</button><button class="b s" onclick="Trucks()">Clear</button></div>
+ <div class="card"><h2>All trucks</h2>${tbl(['Truck','Owner','Driver','Licence','Mobile','Address','>Salary','>Helper','Tyres',...DOCS,''],D.trucks.map(t=>`<tr><td>${E(t.no)}</td><td>${E(t.owner)}</td><td>${E(t.dn)}</td><td>${E(t.dl)}</td><td>${E(t.dm)}</td><td>${E(t.da)}</td><td class=r>${f(t.ds)}</td><td class=r>${f(t.hs)}</td><td><button class=x style="color:var(--pri)" onclick="openTruck('${t.id}')">${tyreSum(t.id).c} tyres | Rs ${f(tyreSum(t.id).cost)}</button></td>${DOCS.map(d=>{const v=(t.docs||{})[d];return `<td class="${v&&v<soon?'red':''}">${v?dmy(v):'-'}${v&&v<now?' (expired)':''}</td>`}).join('')}<td><button class=x style="color:var(--pri)" onclick="openTruck('${t.id}')">Profile</button><button class=x style="color:var(--ink)" onclick="editTruck('${t.id}')">Edit</button><button class=x onclick="delTruck('${t.id}')">Delete</button></td></tr>`))}<p class="red">Red date means expired or due within 30 days.</p></div>`}
+function addTruck(){const id=$('tid').value,no=$('tno').value.trim().toUpperCase();if(!no)return alert('Enter truck number');if(D.trucks.some(t=>t.no==no&&t.id!=id))return alert('Truck already added');
+ const t={notes:T(id).notes||'',notesAt:T(id).notesAt||'',id:id||uid(),no,owner:$('town').value,dn:$('dn').value,dl:$('dl').value,dm:$('dm').value,da:$('da').value,ds:n($('ds').value),hs:n($('hs').value),docs:Object.fromEntries(DOCS.map(d=>[d,$('v_'+d).value]))};
+ const i=D.trucks.findIndex(x=>x.id==t.id);i<0?D.trucks.push(t):D.trucks[i]=t;save();Trucks();toast('Truck saved')}
+function editTruck(id){const t=T(id);$('tid').value=id;$('tno').value=t.no;$('town').value=t.owner||'';$('dn').value=t.dn||'';$('dl').value=t.dl||'';$('dm').value=t.dm||'';$('ds').value=t.ds||'';$('hs').value=t.hs||'';$('da').value=t.da||'';DOCS.forEach(d=>$('v_'+d).value=(t.docs||{})[d]||'');scrollTo(0,0)}
+function delTruck(id){if(!confirm('Delete this truck?'))return;const all=confirm('Also delete ALL challans, expenses, tyres and tyre service of this truck?\n\nOK = delete everything of this truck\nCancel = delete only the truck (its records stay in the data)');
+ D.trucks=D.trucks.filter(t=>t.id!=id);if(all){D.challans=D.challans.filter(x=>x.truck!=id);D.exps=D.exps.filter(x=>x.truck!=id);D.tyres=D.tyres.filter(x=>x.truck!=id);D.tsv=D.tsv.filter(x=>x.truck!=id)}save();Trucks();toast('Truck deleted')}
+/* CHALLANS */
+const CF=[['date','Loading date','date'],['party','Transporter name'],['from','From (mines)'],['to','To (plant)'],['lq','Loading qty (MT)','number'],['uq','Unloading qty (MT)','number'],['adv','Advance cash','number'],['hl','HSD litres','number'],['hp','HSD rate / litre','number'],['ha','HSD amount (if no litres)','number'],['dr','Destination rate / MT','number'],['cr','Challan amount','number'],['do','D.O. no'],['ch','Challan no'],['toll','Toll gate','number'],['dep','Challan deposit date','date'],['nd','NEFT received date','date'],['na','NEFT amount received','number']];
+const HEAD=['SL NO','DATE','TRUCK NO',"OWNER'S NAME",'>L.QTY','>UL.QTY','>SHORT','>ADV','>HSD AMT','>DSTN RATE','>SHORT RATE','>TOTAL AMT','>TOLL GATE','D.O.NO','CH NO','>BALANCE','>CHALLAN AMT','DEPOSIT DATE','NEFT DATE','>NEFT AMT'];
+function chTable(list,act){const G={};[...list].sort((a,b)=>a.date.localeCompare(b.date)).forEach(c=>{const k=[c.party,c.from,c.to].join('|');(G[k]=G[k]||[]).push(c)});
+ const H=act?[...HEAD,'']:HEAD;
+ return Object.values(G).map(g=>{let sl=0;const s={lq:0,uq:0,sh:0,adv:0,hsd:0,sa:0,tot:0,toll:0,bal:0,cr:0,na:0};
+  const rows=g.map(c=>{const r=calc(c),t=T(c.truck);sl++;s.lq+=n(c.lq);s.uq+=n(c.uq);s.sh+=r.sh;s.adv+=n(c.adv);s.hsd+=r.hsd;s.sa+=r.sa;s.tot+=r.tot;s.toll+=n(c.toll);s.bal+=r.bal;s.cr+=n(c.cr);s.na+=n(c.na);
+   return `<tr><td>${sl}</td><td>${dmy(c.date)}</td><td>${E(t.no)}</td><td>${E(t.owner)}</td><td class=r>${c.lq}</td><td class=r>${c.uq}</td><td class=r>${r.sh.toFixed(2)}</td><td class=r>${f(c.adv)}</td><td class=r>${f(r.hsd)}</td><td class=r>${n(c.dr)}</td><td class=r>${f(r.sa)}</td><td class=r>${f(r.tot)}</td><td class=r>${f(c.toll)}</td><td>${E(c.do)}</td><td>${E(c.ch)}</td><td class=r><b>${f(r.bal)}</b></td><td class=r>${f(c.cr)}</td><td>${dmy(c.dep)}</td><td>${dmy(c.nd)}</td><td class=r>${f(c.na)}</td>${act?`<td><button class=x style="color:var(--ink)" onclick="editCh('${c.id}')">Edit</button><button class=x onclick="delCh('${c.id}')">Del</button></td>`:''}</tr>`});
+  const c0=g[0],foot=`<tr><td colspan=4>TOTAL</td><td class=r>${s.lq.toFixed(2)}</td><td class=r>${s.uq.toFixed(2)}</td><td class=r>${s.sh.toFixed(2)}</td><td class=r>${f(s.adv)}</td><td class=r>${f(s.hsd)}</td><td></td><td class=r>${f(s.sa)}</td><td class=r>${f(s.tot)}</td><td class=r>${f(s.toll)}</td><td colspan=2></td><td class=r>${f(s.bal)}</td><td class=r>${f(s.cr)}</td><td colspan=2></td><td class=r>${f(s.na)}</td>${act?'<td></td>':''}</tr>`;
+  return `<h3 style="margin-top:12px">${E(c0.party||'Transporter')}</h3><p style="margin:0 0 4px">${E(c0.from)} to ${E(c0.to)}</p>`+tbl(H,rows,foot)}).join('')||tbl(H,[])}
+function Challans(){
+ $('m').innerHTML=`<div class="card"><h2 id="ct">New challan entry</h2><div class="g"><div><label>Truck number</label><select id="c_truck">${opts(D.trucks,'','id','no')}</select></div>${CF.map(([k,l,t])=>inp('c_'+k,l,t||'text',k=='date'?today():'',t=='number'?'step=any oninput=prev()':'')).join('')}</div><div class="pv" id="pv"></div><input type="hidden" id="eid"><button class="b" onclick="addCh()">Save challan</button><button class="b s" onclick="Challans()">Clear</button></div><div class="card"><h2>Challan entries</h2>${chTable(D.challans,true)}</div>`;prev()}
+function getCh(){const c={id:$('eid').value||uid(),truck:$('c_truck').value};CF.forEach(([k])=>c[k]=$('c_'+k).value);c.sr=n(D.set.shortRate);return c}
+function prev(){const r=calc(getCh());$('pv').innerHTML=`Short ${r.sh.toFixed(2)} MT = Rs ${f(r.sa)} | HSD Rs ${f(r.hsd)} | Total Rs ${f(r.tot)} | <b>Balance Rs ${f(r.bal)}</b>`}
+function addCh(){const c=getCh();if(!c.truck||!c.date)return alert('Add a truck first and enter the date');const i=D.challans.findIndex(x=>x.id==c.id);if(i>=0)c.sr=D.challans[i].sr??c.sr;i<0?D.challans.push(c):D.challans[i]=c;save();Challans();toast('Challan saved')}
+function editCh(id){const c=D.challans.find(x=>x.id==id);$('eid').value=id;$('c_truck').value=c.truck;CF.forEach(([k])=>$('c_'+k).value=c[k]??'');$('ct').textContent='Edit challan entry';prev();scrollTo(0,0)}
+function delCh(id){if(confirm('Delete this challan?')){D.challans=D.challans.filter(x=>x.id!=id);save();Challans();toast('Challan deleted')}}
+/* PAYMENTS */
+function Payments(){const P={};D.challans.forEach(c=>{const k=c.party||'(no party)';const o=P[k]=P[k]||{b:0,p:0};o.b+=calc(c).bal;o.p+=n(c.na)});D.pays.forEach(p=>{(P[p.party]=P[p.party]||{b:0,p:0}).p+=n(p.amt)});
+ $('m').innerHTML=`<div class="card"><h2>NEFT received from transporter</h2><input type="hidden" id="pid"><div class="g">${inp('p_date','NEFT date','date',today())}${inp('p_party','Transporter name','text','','list=pl')}${inp('p_amt','NEFT amount','number','','step=any')}${inp('p_ref','UTR / note')}</div><datalist id=pl>${Object.keys(P).map(k=>`<option>${E(k)}`).join('')}</datalist><button class="b" onclick="addPay()">Save payment</button><button class="b s" onclick="Payments()">Clear</button><p>Use this for one NEFT covering many challans. NEFT typed inside a challan is also counted, so enter the same money only once.</p></div>
+ <div class="card"><h2>Pending by transporter</h2>${tbl(['Transporter','>Challan balance','>NEFT received','>Pending'],Object.entries(P).map(([k,v])=>`<tr><td>${E(k)}</td><td class=r>${f(v.b)}</td><td class=r>${f(v.p)}</td><td class="r ${v.b-v.p>0?'red':'grn'}">${f(v.b-v.p)}</td></tr>`))}</div>
+ <div class="card"><h2>NEFT history</h2>${tbl(['NEFT date','Transporter','>Amount','Ref',''],D.pays.map(p=>`<tr><td>${dmy(p.date)}</td><td>${E(p.party)}</td><td class=r>${f(p.amt)}</td><td>${E(p.ref)}</td><td><button class=x style="color:var(--ink)" onclick="editPay('${p.id}')">Edit</button><button class=x onclick="delPay('${p.id}')">Del</button></td></tr>`))}</div>`}
+function addPay(){const p={id:$('pid').value||uid(),date:$('p_date').value,party:$('p_party').value.trim(),amt:n($('p_amt').value),ref:$('p_ref').value};if(!p.party||!p.amt)return alert('Enter transporter and amount');const i=D.pays.findIndex(x=>x.id==p.id);i<0?D.pays.push(p):D.pays[i]=p;save();Payments();toast('Payment saved')}
+function delPay(id){if(confirm('Delete this payment?')){D.pays=D.pays.filter(x=>x.id!=id);save();Payments();toast('Payment deleted')}}
+function editPay(id){const p=D.pays.find(x=>x.id==id);$('pid').value=id;$('p_date').value=p.date;$('p_party').value=p.party;$('p_amt').value=p.amt;$('p_ref').value=p.ref||'';scrollTo(0,0)}
+/* EXPENSES (Main Expenses = manual expenses + tyre expenses from Truck Profile) */
+let xf='';
+function Expenses(){$('m').innerHTML=`<div class="card"><h2>Truck expense</h2><input type="hidden" id="xid"><div class="g"><div><label>Truck</label><select id="e_truck">${opts(D.trucks,'','id','no')}</select></div>${inp('e_date','Date','date',today())}<div><label>Type</label><select id="e_cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>${inp('e_amt','Amount','number','','step=any')}${inp('e_note','Note')}</div><button class="b" onclick="addExp()">Save expense</button><button class="b s" onclick="Expenses()">Clear</button><p class="note">Tyre purchases are entered inside Truck Profile and are added here automatically as type "Tyre".</p></div>
+ <div class="card"><h2>Main expenses summary</h2><div id="xs"></div></div>
+ <div class="card"><h2>Expense list</h2><div class="g" style="margin-bottom:12px"><div><label>Show truck</label><select id="e_f" onchange="xf=this.value;expView()"><option value="">All trucks</option>${opts(D.trucks,xf,'id','no')}</select></div></div><div id="xl"></div></div>`;expView()}
+function expView(){const tx=tyreExps(),all=[...D.exps,...tx],O=sum(D.exps),Y=sum(tx);
+ const ids=[...new Set(all.map(x=>x.truck))],rows=ids.map(id=>{const o=sum(D.exps.filter(x=>x.truck==id)),y=sum(tx.filter(x=>x.truck==id));return `<tr><td>${E(T(id).no||'(removed truck)')}</td><td class=r>${f(o)}</td><td class=r>${f(y)}</td><td class=r><b>${f(o+y)}</b></td></tr>`});
+ $('xs').innerHTML=tbl(['Truck','>Other expenses','>Tyre expenses (auto)','>Total'],rows,`<tr><td>TOTAL MAIN EXPENSES</td><td class=r>${f(O)}</td><td class=r>${f(Y)}</td><td class=r>${f(O+Y)}</td></tr>`)+`<div class="pv">Other expenses Rs ${f(O)} + Tyre expenses Rs ${f(Y)} = <b>Total main expenses Rs ${f(O+Y)}</b></div>`;
+ const L=all.filter(x=>!xf||x.truck==xf).sort((p,q)=>(q.date||'').localeCompare(p.date||''));
+ $('xl').innerHTML=tbl(['Date','Truck','Type','>Amount','Note',''],L.map(x=>`<tr><td>${dmy(x.date)}</td><td>${E(T(x.truck).no)}</td><td>${E(x.cat)}${x.auto?' <span class="tg">auto</span>':''}</td><td class=r>${f(x.amt)}</td><td>${E(x.note)}</td><td>${x.auto?`<button class=x style="color:var(--pri)" onclick="openTyre('${x.truck}','${x.tid}')">Open tyre</button>`:`<button class=x style="color:var(--ink)" onclick="editExp('${x.id}')">Edit</button><button class=x onclick="delExp('${x.id}')">Del</button>`}</td></tr>`),`<tr><td colspan=3>TOTAL</td><td class=r>${f(sum(L))}</td><td colspan=2></td></tr>`)}
+function addExp(){const x={id:$('xid').value||uid(),truck:$('e_truck').value,date:$('e_date').value,cat:$('e_cat').value,amt:n($('e_amt').value),note:$('e_note').value};if(!x.truck||!x.amt)return alert('Select truck and enter amount');const i=D.exps.findIndex(y=>y.id==x.id);i<0?D.exps.push(x):D.exps[i]=x;save();Expenses();toast('Expense saved')}
+function editExp(id){const x=D.exps.find(y=>y.id==id);$('xid').value=id;$('e_truck').value=x.truck;$('e_date').value=x.date;$('e_cat').value=x.cat;$('e_amt').value=x.amt;$('e_note').value=x.note||'';scrollTo(0,0)}
+function delExp(id){if(confirm('Delete this expense?')){D.exps=D.exps.filter(y=>y.id!=id);save();Expenses();toast('Expense deleted')}}
+/* TRUCK PROFILE: Tyres / About-Notes / Expenses per truck */
+let selT='',pt='Tyres',tf='',tq='',tfT='';
+const SVT=['Retread','Puncture','Rotation','Repair','Alignment / Balancing','Other'];
+function quickTruck(){const no=$('qt_no').value.trim().toUpperCase();if(!no)return alert('Enter truck number');if(D.trucks.some(t=>t.no==no))return alert('Truck already added');const t={id:uid(),no,owner:$('qt_own').value,docs:{},notes:'',notesAt:''};D.trucks.push(t);selT=t.id;save();Profile();toast('Truck saved')}
+function openTruck(id){selT=id;pt='Tyres';go('Profile')}
+function selTruck(id){selT=id;Profile()}
+function subTab(k){pt=k;Profile()}
+function openTyre(truck,tid){selT=truck;pt='Tyres';go('Profile');editTyre(tid)}
+const refresh=()=>cur=='Tyres'?Tyres():Profile();
+const days=(a,b)=>a&&b?Math.max(0,Math.round((new Date(b)-new Date(a))/864e5)):0;
+function tyreInfo(y){const sc=D.tsv.filter(s=>s.tyre==y.id).reduce((s,x)=>s+n(x.cost),0),has=y.rk!==''&&y.rk!=null&&n(y.rk)>n(y.fk),km=has?n(y.rk)-n(y.fk):0,tot=n(y.rate)+sc;return{sc,km,tot,cpk:km?tot/km:0,d:days(y.date,y.rd||today())}}
+const tyList=()=>D.tyres.filter(y=>(cur=='Tyres'?(!tfT||y.truck==tfT):y.truck==selT)&&(!tf||y.status==tf)&&(!tq||[y.serial,y.brand,y.size,y.note].join(' ').toLowerCase().includes(tq.toLowerCase()))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+function tyFilters(){return `<div class="g" style="margin-bottom:12px">${cur=='Tyres'?`<div><label>Truck</label><select onchange="tfT=this.value;tyView()"><option value="">All trucks</option>${opts(D.trucks,tfT,'id','no')}</select></div>`:''}<div><label>Status</label><select onchange="tf=this.value;tyView()"><option value="">All</option>${TST.map(s=>`<option ${s==tf?'selected':''}>${s}</option>`).join('')}</select></div><div><label>Search serial / brand / size</label><input value="${E(tq)}" oninput="tq=this.value;tyView()"></div></div><div id="tl"></div>`}
+function tyView(){$('tl').innerHTML=tyreTable(tyList(),cur=='Tyres')}
+function tyreTable(list,all){const I=list.map(y=>({y,i:tyreInfo(y)})),sc={Active:'a',Retread:'r',Scrap:'s'};
+ const H=['Fitted on',...(all?['Truck']:[]),'Serial no.','Brand / size','Position','Status','>Fit km','>Run km','>Days','>Rate','>Service','>Total','>Cost/km',''];
+ const rows=I.map(({y,i})=>`<tr><td>${dmy(y.date)}</td>${all?`<td>${E(T(y.truck).no)}</td>`:''}<td>${E(y.serial)}</td><td>${E([y.brand,y.size].filter(Boolean).join(' / ')||'-')}</td><td>${E(y.pos||'-')}</td><td><span class="tg ${sc[y.status]||''}">${E(y.status||'-')}</span>${y.rd?' <span class="note">out '+dmy(y.rd)+'</span>':''}</td><td class=r>${y.fk===''||y.fk==null?'-':y.fk}</td><td class=r>${i.km||'-'}</td><td class=r>${i.d}</td><td class=r>${f(y.rate)}</td><td class=r>${f(i.sc)}</td><td class=r><b>${f(i.tot)}</b></td><td class=r>${i.cpk?f(i.cpk):'-'}</td><td><button class=x style="color:var(--pri)" onclick="showTyre('${y.id}')">Details</button><button class=x style="color:var(--ink)" onclick="editTyre('${y.id}')">Edit</button><button class=x style="color:var(--pri)" onclick="svcFor('${y.id}','${y.truck}')">Service</button><button class=x onclick="delTyre('${y.id}')">Del</button></td></tr>`);
+ const R=I.reduce((s,o)=>s+n(o.y.rate),0),S=I.reduce((s,o)=>s+o.i.sc,0);
+ return tbl(H,rows,`<tr><td colspan=${8+(all?1:0)}>TOTAL (${I.length} tyres)</td><td class=r>${f(R)}</td><td class=r>${f(S)}</td><td class=r>${f(R+S)}</td><td colspan=2></td></tr>`)}
+function Profile(){
+ if(!D.trucks.length){$('m').innerHTML='<div class="card"><h2>Truck profile</h2><p>No trucks yet. Add your first truck here (more details can be added later in the Trucks tab).</p><div class="g">'+inp('qt_no','Truck number *')+inp('qt_own','Owner name')+'</div><button class="b" onclick="quickTruck()">Save truck</button></div>';return}
+ if(!D.trucks.some(t=>t.id==selT))selT=D.trucks[0].id;
+ const t=T(selT),ty=D.tyres.filter(y=>y.truck==selT),tyE=sum(tyreExps().filter(x=>x.truck==selT)),tot=sum(allExps().filter(x=>x.truck==selT));
+ $('m').innerHTML=`<div class="card"><h2>Truck profile</h2><div class="chips">${D.trucks.map(x=>`<button class="b ${x.id==selT?'':'s'}" onclick="selTruck('${x.id}')">${E(x.no)}</button>`).join('')}</div>
+ <div class="pv"><b>${E(t.no)}</b> | Owner: ${E(t.owner||'-')} | Driver: ${E(t.dn||'-')}${t.dm?' ('+E(t.dm)+')':''}<br>Tyres: ${ty.length} (active ${ty.filter(y=>y.status=='Active').length}) | Tyre expenses Rs ${f(tyE)} | Total main expenses Rs ${f(tot)}</div>
+ <div class="chips" style="margin-top:14px">${[['Tyres','Tyres'],['About','About / Notes'],['Expenses','Expenses']].map(([k,l])=>`<button class="b ${pt==k?'':'s'}" onclick="subTab('${k}')">${l}</button>`).join('')}</div></div>${pt=='About'?pAbout(t):pt=='Expenses'?pExp():pTyres(t)}`;
+ if(pt=='Tyres')tyView()}
+function pAbout(t){const row=(a,b)=>`<tr><td>${a}</td><td>${E(b||'-')}</td></tr>`;
+ return `<div class="card"><h2>About / Notes - ${E(t.no)}</h2><textarea id="tnotes" rows="8" placeholder="Write notes / remarks about this truck...">${E(t.notes)}</textarea><button class="b" onclick="saveNotes()">Save notes</button><span id="nmsg" class="note">${t.notesAt?'Last saved: '+E(t.notesAt):''}</span></div>
+ <div class="card"><h2>Truck details</h2>${tbl(['Item','Detail'],[row('Truck number',t.no),row('Owner',t.owner),row('Driver',t.dn),row('Licence',t.dl),row('Driver mobile',t.dm),row('Address',t.da),row('Driver salary / month',t.ds?f(t.ds):''),row('Helper salary / month',t.hs?f(t.hs):''),...DOCS.map(d=>row(d+' valid upto',(t.docs||{})[d]?dmy(t.docs[d]):''))])}<button class="b s" onclick="go('Trucks');editTruck('${t.id}')">Edit truck details</button></div>`}
+function pExp(){const ex=allExps().filter(x=>x.truck==selT).sort((p,q)=>(q.date||'').localeCompare(p.date||'')),by={};ex.forEach(x=>by[x.cat]=(by[x.cat]||0)+n(x.amt));
+ return `<div class="card"><h2>Main expenses by type</h2>${tbl(['Type','>Amount'],Object.entries(by).map(([k,v])=>`<tr><td>${E(k)}${k=='Tyre'?' <span class="tg">auto</span>':''}</td><td class=r>${f(v)}</td></tr>`),`<tr><td>TOTAL MAIN EXPENSES</td><td class=r>${f(sum(ex))}</td></tr>`)}</div>
+ <div class="card"><h2>All expense entries</h2>${tbl(['Date','Type','>Amount','Note'],ex.map(x=>`<tr><td>${dmy(x.date)}</td><td>${E(x.cat)}${x.auto?' <span class="tg">auto</span>':''}</td><td class=r>${f(x.amt)}</td><td>${E(x.note)}</td></tr>`))}<p class="note">Other expenses are added in the Expenses tab. Tyre purchases and tyre service costs come here automatically.</p></div>`}
+function tyForm(){const all=cur=='Tyres';return `<div class="card"><h2 id="yt">Add tyre</h2><input type="hidden" id="yid"><div class="g">${all?`<div><label>Truck *</label><select id="y_truck">${opts(D.trucks,tfT||'','id','no')}</select></div>`:''}${inp('y_date','Date fitted *','date',today())}${inp('y_serial','Serial number *')}${inp('y_rate','Rate / cost (Rs) *','number','','step=any min=0')}${inp('y_brand','Brand')}${inp('y_size','Size (e.g. 10.00R20)')}<div><label>Position</label><select id="y_pos"><option value="">-</option>${TPOS.map(p=>`<option>${p}</option>`).join('')}</select></div><div><label>Status</label><select id="y_st">${TST.map(p=>`<option>${p}</option>`).join('')}</select></div>${inp('y_fk','Fitted at km (odometer)','number','','step=any')}${inp('y_rd','Removed date','date')}${inp('y_rk','Removed at km','number','','step=any')}${inp('y_note','Remarks')}</div><p class="note">The rate is added to Main Expenses automatically. Run km and cost per km are calculated when fitted km and removed km are filled.</p><button class="b" onclick="addTyre()">Save tyre</button><button class="b s" onclick="refresh()">Clear</button></div>`}
+function pTyres(t){const ty=D.tyres.filter(y=>y.truck==selT).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),sv=D.tsv.filter(s=>s.truck==selT).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return `<div id="td"></div>${tyForm()}
+ <div class="card" id="thc"><h2>Tyre history - ${E(t.no)}</h2>${tyFilters()}</div>
+ <div class="card"><h2 id="st">Tyre service / repair log</h2>${ty.length?`<input type="hidden" id="sid"><div class="g"><div><label>Tyre *</label><select id="s_tyre">${ty.map(y=>`<option value="${y.id}">${E(y.serial)}${y.pos?' ('+E(y.pos)+')':''}</option>`).join('')}</select></div>${inp('s_date','Date *','date',today())}<div><label>Type</label><select id="s_type">${SVT.map(s=>`<option>${s}</option>`).join('')}</select></div>${inp('s_cost','Cost (Rs) *','number','','step=any min=0')}${inp('s_note','Note')}</div><button class="b" onclick="addSvc()">Save service</button><button class="b s" onclick="Profile()">Clear</button><p class="note">Service cost is also added to Main Expenses automatically.</p>`:'<p>Add a tyre first.</p>'}
+ ${tbl(['Date','Tyre','Type','>Cost','Note',''],sv.map(s=>`<tr><td>${dmy(s.date)}</td><td>${E((D.tyres.find(y=>y.id==s.tyre)||{}).serial)}</td><td>${E(s.type)}</td><td class=r>${f(s.cost)}</td><td>${E(s.note)}</td><td><button class=x style="color:var(--ink)" onclick="editSvc('${s.id}')">Edit</button><button class=x onclick="delSvc('${s.id}')">Del</button></td></tr>`),`<tr><td colspan=3>TOTAL SERVICE</td><td class=r>${f(sv.reduce((a,s)=>a+n(s.cost),0))}</td><td colspan=2></td></tr>`)}</div>`}
+function showTyre(id){const y=D.tyres.find(x=>x.id==id);if(!y)return;if(cur!='Tyres'&&(y.truck!=selT||cur!='Profile'||pt!='Tyres')){selT=y.truck;pt='Tyres';cur='Profile';go('Profile')}
+ const i=tyreInfo(y),sv=D.tsv.filter(s=>s.tyre==id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),r=(a,b)=>`<tr><td>${a}</td><td>${E(b===''||b==null?'-':b)}</td></tr>`;
+ $('td').innerHTML=`<div class="card" style="border-left:4px solid var(--amber)"><h2>Tyre ${E(y.serial)} - Truck ${E(T(y.truck).no)}</h2>${tbl(['Item','Detail'],[r('Serial number',y.serial),r('Date fitted',dmy(y.date)),r('Brand',y.brand),r('Size',y.size),r('Position',y.pos),r('Status',y.status),r('Fitted at km',y.fk),r('Removed date',dmy(y.rd)),r('Removed at km',y.rk),r('Run km',i.km||''),r('Days in use',i.d),r('Rate (purchase cost)','Rs '+f(y.rate)),r('Service cost','Rs '+f(i.sc)),r('Total cost','Rs '+f(i.tot)),r('Cost per km',i.cpk?'Rs '+f(i.cpk):''),r('Remarks',y.note)])}
+ <h3 style="margin-top:12px">Service history</h3>${tbl(['Date','Type','>Cost','Note'],sv.map(s=>`<tr><td>${dmy(s.date)}</td><td>${E(s.type)}</td><td class=r>${f(s.cost)}</td><td>${E(s.note)}</td></tr>`))}
+ <button class="b" onclick="editTyre('${id}')">Edit tyre</button><button class="b s" onclick="svcFor('${id}','${y.truck}')">Add service</button><button class="b s" onclick="$('td').innerHTML=''">Close</button></div>`;$('td').scrollIntoView()}
+function Tyres(){$('m').innerHTML=`<div id="td"></div>${D.trucks.length?tyForm():'<div class="card"><h2>Add tyre</h2><p>Add a truck first (Trucks tab or Truck Profile).</p></div>'}<div class="card" id="thc"><h2>All tyres (all trucks)</h2>${tyFilters()}</div>`;tyView()}
+function saveNotes(){const t=T(selT);if(!t.id)return;t.notes=$('tnotes').value;t.notesAt=new Date().toLocaleString('en-IN');save();$('nmsg').textContent='Saved: '+t.notesAt;toast('Notes saved')}
+function addTyre(){const id=$('yid').value,g=k=>$(k).value,y={id:id||uid(),truck:($('y_truck')?$('y_truck').value:selT),date:g('y_date'),serial:g('y_serial').trim(),rate:n(g('y_rate')),brand:g('y_brand').trim(),size:g('y_size').trim(),pos:g('y_pos'),status:g('y_st'),fk:g('y_fk'),rd:g('y_rd'),rk:g('y_rk'),note:g('y_note').trim()};
+ if(!y.truck)return alert('Select a truck');if(!y.date)return alert('Enter the date fitted');if(!y.serial)return alert('Enter the serial number');if(!(y.rate>0))return alert('Enter the rate (more than 0)');
+ if(y.rd&&y.rd<y.date)return alert('Removed date cannot be before fitted date');if(y.rk!==''&&y.fk!==''&&n(y.rk)<n(y.fk))return alert('Removed km must be more than fitted km');
+ const dup=D.tyres.find(x=>x.id!=y.id&&String(x.serial||'').toLowerCase()==y.serial.toLowerCase());if(dup&&!confirm('Serial number '+y.serial+' is already saved for truck '+(T(dup.truck).no||'?')+'. Save anyway?'))return;
+ const i=D.tyres.findIndex(x=>x.id==y.id);i<0?D.tyres.push(y):D.tyres[i]=y;save();refresh();toast(i<0?'Tyre saved':'Tyre updated');const h=$('thc');if(h)h.scrollIntoView()}
+function editTyre(id){const y=D.tyres.find(x=>x.id==id);if(!y)return;if(cur!='Tyres'&&(y.truck!=selT||cur!='Profile'||pt!='Tyres')){selT=y.truck;pt='Tyres';cur='Profile';go('Profile')}
+ const s=(k,v)=>$(k).value=v??'';s('yid',id);s('y_date',y.date);s('y_serial',y.serial);s('y_rate',y.rate);s('y_brand',y.brand);s('y_size',y.size);s('y_pos',y.pos);s('y_st',y.status||'Active');s('y_fk',y.fk);s('y_rd',y.rd);s('y_rk',y.rk);s('y_note',y.note);if($('y_truck'))$('y_truck').value=y.truck;$('yt').textContent='Edit tyre';scrollTo(0,0)}
+function delTyre(id){if(confirm('Delete this tyre and its service entries? Their cost will also be removed from Main Expenses.')){D.tyres=D.tyres.filter(x=>x.id!=id);D.tsv=D.tsv.filter(s=>s.tyre!=id);save();refresh();toast('Tyre deleted')}}
+function svcFor(id,truck){if(truck!=selT||cur!='Profile'||pt!='Tyres'){selT=truck;pt='Tyres';cur='Profile';go('Profile')}$('s_tyre').value=id;$('st').scrollIntoView();$('s_cost').focus()}
+function addSvc(){const id=$('sid').value,s={id:id||uid(),truck:selT,tyre:$('s_tyre').value,date:$('s_date').value,type:$('s_type').value,cost:n($('s_cost').value),note:$('s_note').value.trim()};
+ if(!s.tyre)return alert('Select a tyre');if(!s.date)return alert('Enter the date');if($('s_cost').value==='')return alert('Enter the cost (0 if free)');
+ const i=D.tsv.findIndex(x=>x.id==s.id);i<0?D.tsv.push(s):D.tsv[i]=s;save();Profile();toast('Service saved')}
+function editSvc(id){const s=D.tsv.find(x=>x.id==id);if(!s)return;$('sid').value=id;$('s_tyre').value=s.tyre;$('s_date').value=s.date;$('s_type').value=s.type;$('s_cost').value=s.cost;$('s_note').value=s.note||'';$('st').textContent='Edit tyre service';$('st').scrollIntoView()}
+function delSvc(id){if(confirm('Delete this service entry? Its cost will also be removed from Main Expenses.')){D.tsv=D.tsv.filter(x=>x.id!=id);save();Profile();toast('Service deleted')}}
+/* REPORTS */
+function Reports(){$('m').innerHTML=`<div class="card np"><h2>Report</h2><div class="g"><div><label>Truck</label><select id="r_t"><option value="">All trucks</option>${opts(D.trucks,'','id','no')}</select></div><div><label>Type</label><select id="r_m" onchange="rtype()"><option value="M">Monthly</option><option value="D">Daily</option></select></div><div id="r_dw">${inp('r_d','Month','month',today().slice(0,7))}</div></div><button class="b" onclick="runRep()">Show report</button>${native()?'':'<button class="b s" onclick="print()">Print / Save as PDF</button>'}</div><div id="rep" class="card"></div>`;runRep()}
+function rtype(){$('r_dw').innerHTML=$('r_m').value=='M'?inp('r_d','Month','month',today().slice(0,7)):inp('r_d','Date','date',today())}
+function runRep(){const tid=$('r_t').value,v=$('r_d').value,M=$('r_m').value=='M',inR=x=>(!tid||x.truck==tid)&&x.date.startsWith(v);
+ const ch=D.challans.filter(inR),ex=allExps().filter(inR);let GI=0,GX=0;
+ const trucks=tid?[T(tid)]:D.trucks.filter(t=>ch.some(c=>c.truck==t.id)||ex.some(x=>x.truck==t.id));
+ const sec=trucks.map((t,k)=>{const c=ch.filter(x=>x.truck==t.id),e=ex.filter(x=>x.truck==t.id),dy={};
+  c.forEach(x=>(dy[x.date]=dy[x.date]||{i:0,x:0}).i+=calc(x).bal);e.forEach(x=>(dy[x.date]=dy[x.date]||{i:0,x:0}).x+=n(x.amt));
+  const I=c.reduce((a,x)=>a+calc(x).bal,0),X=e.reduce((a,x)=>a+n(x.amt),0),by={};e.forEach(x=>by[x.cat]=(by[x.cat]||0)+n(x.amt));GI+=I;GX+=X;
+  return `<div style="${k?'break-before:page;':''}margin-top:16px"><h2>Truck ${E(t.no)} - ${E(t.owner)}</h2>${chTable(c,false)}
+  <h3 style="margin-top:12px">${M?'Day wise':'Day'} balance statement</h3>${tbl(['Date','>Income','>Expenses','>Net'],Object.keys(dy).sort().map(d=>`<tr><td>${dmy(d)}</td><td class=r>${f(dy[d].i)}</td><td class=r>${f(dy[d].x)}</td><td class=r>${f(dy[d].i-dy[d].x)}</td></tr>`),`<tr><td>TOTAL</td><td class=r>${f(I)}</td><td class=r>${f(X)}</td><td class=r>${f(I-X)}</td></tr>`)}
+  <h3 style="margin-top:12px">Expenses by type</h3>${tbl(['Type','>Amount'],Object.entries(by).map(([a,b])=>`<tr><td>${a}</td><td class=r>${f(b)}</td></tr>`))}
+  <div class="pv"><b>Total income Rs ${f(I)} - Total expenses Rs ${f(X)} = <span class="${I-X<0?'red':'grn'}">Net balance Rs ${f(I-X)}</span></b></div></div>`}).join('');
+ $('rep').innerHTML=`<div class="rh">${D.firm.logo?`<img src="${D.firm.logo}">`:''}</div><h1>${E(D.firm.name)}</h1><p>${M?'Monthly':'Daily'} report | ${M?v:dmy(v)} | ${tid?'Truck '+E(T(tid).no):'All trucks'}</p>${sec||'<p>No entries for this period.</p>'}${trucks.length>1?`<div class="pv"><b>All trucks: income Rs ${f(GI)}, expenses Rs ${f(GX)}, net Rs ${f(GI-GX)}</b></div>`:''}`}
+/* DATA */
+function Data(){$('m').innerHTML=`<div class="card"><h2>Backup and restore</h2><p>All data is saved automatically on this device (localStorage) after every change, and stays after the app is closed or the phone restarts. It is lost only if the app is uninstalled or its data is cleared, so export a backup regularly and keep the file safe (Google Drive, WhatsApp, email).</p><p><b>Last backup:</b> ${D.lastBackup?dmy(D.lastBackup):'never'}</p><button class="b" onclick="savePhone()">Save backup to phone</button><button class="b s" onclick="expJson()">Export / Share Backup (JSON)</button><button class="b s" onclick="expXls()">Export Excel</button><button class="b d" onclick="wipeAll()">Delete ALL data</button></div>
+ <div class="card"><h2>Import from JSON</h2><div class="g"><div><label>Import mode</label><select id="jmode"><option value="merge">Merge - add only new records</option><option value="replace">Replace - overwrite ALL current data</option></select></div><div><label>Backup file (.json)</label><input type="file" accept=".json,application/json,text/plain,*/*" onchange="impJson(this)"></div></div><p class="note">Merge keeps your current data and adds records that are not already here (trucks are matched by truck number). Replace deletes everything and loads the backup.</p></div>
+ <div class="card"><h2>Import from Excel</h2><div class="g"><div><label>Excel / CSV file (.xlsx .xls .csv)</label><input type="file" accept=".xlsx,.xls,.csv,*/*" onchange="impXls(this.files[0]);this.value=''"></div></div><button class="b s" onclick="expTemplate()">Download Excel template</button>
+ <p class="note"><b>App format</b> (same file that Export Excel creates): sheets named <b>Trucks</b>, <b>Tyres</b>, <b>Tyre Service</b>, <b>Main Expenses</b>, <b>Challans</b>. Any sheet can be left out. Existing records are updated or skipped, never duplicated: trucks by truck number, tyres by truck + serial no + date, challans and expenses by their details. Rows for tyre expenses in Main Expenses are ignored because they come from the Tyres sheet.<br><b>Challan statement format</b>: first sheet with columns DATE, TRUCK NO, OWNER'S NAME, L.QTY, UL.QTY, ADV, HSD AMT, DSTN RATE, TOLL GATE, D.O.NO, CH NO. New truck numbers are added automatically.</p></div>`}
+async function saveFile(name,data,mime,b64){
+ if(native()){const P=window.Capacitor.Plugins||{};if(!P.Filesystem||!P.Share){alert('Filesystem/Share plugin missing. Run: npx cap sync android and rebuild the app.');return false}
+  try{const o={path:name,data,directory:'CACHE'};if(!b64)o.encoding='utf8';const r=await P.Filesystem.writeFile(o);await P.Share.share({title:name,url:r.uri,dialogTitle:'Save / send '+name});return true}
+  catch(e){const m=String(e&&e.message||e);if(!/cancel/i.test(m))alert('Export failed: '+m);return false}}
+ const blob=b64?new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:mime}):new Blob([data],{type:mime});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}
+async function savePhone(){const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;if(!native()||!P)return expJson();
+ try{try{await P.requestPermissions()}catch(e){}
+  await P.writeFile({path:'TruckManager/truck-backup-'+today()+'.json',data:JSON.stringify(D),directory:'DOCUMENTS',encoding:'utf8',recursive:true});
+  D.lastBackup=today();save();toast('Saved in phone: Documents/TruckManager');if(cur=='Data')Data()}
+ catch(e){alert('Could not save in Documents ('+(e&&e.message||e)+'). Use Export / Share Backup instead.')}}
+async function expJson(){if(await saveFile('truck-backup-'+today()+'.json',JSON.stringify(D),'application/json')){D.lastBackup=today();save();if(cur=='Data')Data()}}
+function wipeAll(){if(!confirm('Delete ALL data (trucks, challans, tyres, expenses, payments, firm)? This cannot be undone. Export a backup first.'))return;if(!confirm('Are you really sure? Everything will be erased.'))return;D=DEF();save();go('Firm');toast('All data deleted')}
+function mergeData(o){const tm={},have=(a,id)=>a.some(x=>x.id==id);let add=0;
+ (o.trucks||[]).forEach(t=>{const ex=D.trucks.find(x=>x.no==t.no);if(ex){tm[t.id]=ex.id;if(!ex.notes&&t.notes){ex.notes=t.notes;ex.notesAt=t.notesAt||''}}else{const nt={...t,docs:t.docs||{}};if(have(D.trucks,nt.id))nt.id=uid();tm[t.id]=nt.id;D.trucks.push(nt);add++}});
+ ['challans','exps','tyres','tsv'].forEach(k=>(o[k]||[]).forEach(x=>{if(have(D[k],x.id))return;D[k].push({...x,truck:tm[x.truck]||x.truck});add++}));
+ (o.pays||[]).forEach(x=>{if(!have(D.pays,x.id)){D.pays.push(x);add++}});
+ if(!D.firm.name&&o.firm)D.firm=Object.assign({name:'',logo:''},o.firm);return add}
+function impJson(el){const file=el.files[0];if(!file)return;const mode=$('jmode')?$('jmode').value:'merge',r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!='object'||!Array.isArray(o.trucks))throw 0;
+ const c=k=>(Array.isArray(o[k])?o[k].length:0),info=o.trucks.length+' trucks, '+c('challans')+' challans, '+c('tyres')+' tyres, '+c('exps')+' expenses';
+ if(mode=='replace'){if(!confirm('This will REPLACE all current data with the backup ('+info+'). Continue?'))return;D=o;fix();save();alert('Backup imported (replaced)')}
+ else{if(!confirm('Merge backup ('+info+') into current data? Only new records are added.'))return;const add=mergeData(o);fix();save();alert('Merge done: '+add+' new records added')}
+ go('Firm')}catch(e){alert('Invalid backup file')}finally{el.value=''}};r.readAsText(file)}
+async function expXls(){if(!window.XLSX)return alert('Excel library not found. Put xlsx.full.min.js next to index.html.');
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.challans.map((c,i)=>{const r=calc(c),t=T(c.truck);return{'SL NO':i+1,DATE:dmy(c.date),'TRUCK NO':t.no,"OWNER'S NAME":t.owner,PARTY:c.party,FROM:c.from,TO:c.to,'L.QTY':n(c.lq),'UL.QTY':n(c.uq),SHORT:r.sh,ADV:n(c.adv),'HSD AMT':r.hsd,'DSTN RATE':n(c.dr),'SHORT RATE':r.sa,'TOTAL AMT':r.tot,'TOLL GATE':n(c.toll),'D.O.NO':c.do,'CH NO':c.ch,BALANCE:r.bal,'CHALLAN AMT':n(c.cr),'DEPOSIT DATE':dmy(c.dep),'NEFT DATE':dmy(c.nd),'NEFT AMT':n(c.na)}})),'Challans');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.trucks.map(t=>({TRUCK:t.no,OWNER:t.owner,DRIVER:t.dn,LICENCE:t.dl,MOBILE:t.dm,ADDRESS:t.da,SALARY:t.ds,HELPER:t.hs,...t.docs,NOTES:t.notes||''}))),'Trucks');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.tyres.map(y=>{const i=tyreInfo(y);return{TRUCK:T(y.truck).no,'DATE FITTED':dmy(y.date),'SERIAL NO':y.serial,BRAND:y.brand,SIZE:y.size,POSITION:y.pos,STATUS:y.status,'FIT KM':y.fk,'REMOVED DATE':dmy(y.rd),'REMOVED KM':y.rk,'RUN KM':i.km,RATE:n(y.rate),'SERVICE COST':i.sc,'TOTAL COST':i.tot,'COST PER KM':+i.cpk.toFixed(2),REMARKS:y.note}})),'Tyres');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.tsv.map(s=>({TRUCK:T(s.truck).no,DATE:dmy(s.date),TYRE:(D.tyres.find(y=>y.id==s.tyre)||{}).serial,TYPE:s.type,COST:n(s.cost),NOTE:s.note}))),'Tyre Service');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.pays),'Payments');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(allExps().map(x=>({DATE:dmy(x.date),TRUCK:T(x.truck).no,TYPE:x.cat,AMOUNT:n(x.amt),NOTE:x.note,SOURCE:x.auto?'Tyre (auto)':'Manual'}))),'Main Expenses');
+ await saveFile('truck-data-'+today()+'.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'base64'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',true)}
+function iso(v){const q=String(v??'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(q)return q[0];if(typeof v=='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);if(v instanceof Date)return new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10);const m=String(v).match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''}
+const SH=['trucks','tyres','tyre service','main expenses','expenses','challans'];
+const shn=wb=>wb.SheetNames.reduce((o,k)=>(o[k.trim().toLowerCase()]=k,o),{});
+const isAppWb=wb=>{const m=shn(wb);return SH.some(k=>m[k])};
+const rowsOf=(wb,names)=>{const m=shn(wb);for(const k of names)if(m[k])return XLSX.utils.sheet_to_json(wb.Sheets[m[k]],{defval:'',raw:true});return[]};
+const pick=(r,...ks)=>{const nk={};Object.keys(r).forEach(k=>nk[k.toUpperCase().replace(/[^A-Z]/g,'')]=r[k]);for(const k of ks){const v=nk[k];if(v!==undefined&&v!=='')return v}return ''};
+function impApp(wb){const S={tN:0,tU:0,ty:0,tyU:0,sv:0,ex:0,ch:0,skip:0},str=v=>String(v??'').trim();
+ const getT=no=>{no=str(no).toUpperCase();if(!no)return null;let t=D.trucks.find(x=>x.no==no);if(!t){t={id:uid(),no,owner:'',docs:{}};D.trucks.push(t);S.tN++}return t};
+ rowsOf(wb,['trucks']).forEach(r=>{const no=str(pick(r,'TRUCK','TRUCKNO')).toUpperCase();if(!no){S.skip++;return}const had=D.trucks.some(x=>x.no==no),t=getT(no),set=(k,v)=>{if(v!=='')t[k]=v};
+  if(had)S.tU++;set('owner',str(pick(r,'OWNER','OWNERSNAME')));set('dn',str(pick(r,'DRIVER')));set('dl',str(pick(r,'LICENCE')));set('dm',str(pick(r,'MOBILE')));set('da',str(pick(r,'ADDRESS')));
+  const sa=pick(r,'SALARY'),hp=pick(r,'HELPER');if(sa!=='')t.ds=n(sa);if(hp!=='')t.hs=n(hp);t.docs=t.docs||{};DOCS.forEach(d=>{const v=iso(pick(r,d.toUpperCase()));if(v)t.docs[d]=v});const nt=str(pick(r,'NOTES'));if(nt)t.notes=nt});
+ rowsOf(wb,['tyres']).forEach(r=>{const t=getT(pick(r,'TRUCK','TRUCKNO')),serial=str(pick(r,'SERIALNO','SERIAL')),date=iso(pick(r,'DATEFITTED','DATE')),rate=n(pick(r,'RATE','COST'));if(!t||!serial||!date||!(rate>0)){S.skip++;return}
+  const st=str(pick(r,'STATUS')),y={id:uid(),truck:t.id,date,serial,rate,brand:str(pick(r,'BRAND')),size:str(pick(r,'SIZE')),pos:str(pick(r,'POSITION')),status:TST.includes(st)?st:'Active',fk:pick(r,'FITKM'),rd:iso(pick(r,'REMOVEDDATE')),rk:pick(r,'REMOVEDKM'),note:str(pick(r,'REMARKS','NOTE'))};
+  const i=D.tyres.findIndex(x=>x.truck==t.id&&String(x.serial).toLowerCase()==serial.toLowerCase()&&x.date==date);if(i>=0){y.id=D.tyres[i].id;D.tyres[i]=y;S.tyU++}else{D.tyres.push(y);S.ty++}});
+ rowsOf(wb,['tyre service']).forEach(r=>{const t=getT(pick(r,'TRUCK','TRUCKNO')),serial=str(pick(r,'TYRE','SERIALNO')).toLowerCase(),date=iso(pick(r,'DATE')),y=t&&D.tyres.find(x=>x.truck==t.id&&String(x.serial).toLowerCase()==serial);if(!y||!date){S.skip++;return}
+  const s={id:uid(),truck:t.id,tyre:y.id,date,type:str(pick(r,'TYPE'))||'Other',cost:n(pick(r,'COST','AMOUNT')),note:str(pick(r,'NOTE'))};
+  if(D.tsv.some(x=>x.tyre==s.tyre&&x.date==s.date&&x.type==s.type&&n(x.cost)==s.cost&&(x.note||'')==s.note))return S.skip++;D.tsv.push(s);S.sv++});
+ rowsOf(wb,['main expenses','expenses']).forEach(r=>{const t=getT(pick(r,'TRUCK','TRUCKNO')),date=iso(pick(r,'DATE')),amt=n(pick(r,'AMOUNT','AMT')),cat0=str(pick(r,'TYPE','CAT')),src0=str(pick(r,'SOURCE'));
+  if(/^tyre/i.test(src0)||cat0.toLowerCase()=='tyre')return;if(!t||!date||!amt){S.skip++;return}const cat=CATS.includes(cat0)?cat0:'Other',note=str(pick(r,'NOTE'))+(CATS.includes(cat0)||!cat0?'':' ['+cat0+']');
+  if(D.exps.some(x=>x.truck==t.id&&x.date==date&&x.cat==cat&&n(x.amt)==amt&&(x.note||'')==note))return S.skip++;D.exps.push({id:uid(),truck:t.id,date,cat,amt,note});S.ex++});
+ rowsOf(wb,['challans']).forEach(r=>{const t=getT(pick(r,'TRUCKNO','TRUCK')),date=iso(pick(r,'DATE'));if(!t||!date){S.skip++;return}
+  const c={id:uid(),truck:t.id,date,party:str(pick(r,'PARTY')),from:str(pick(r,'FROM')),to:str(pick(r,'TO')),lq:pick(r,'LQTY'),uq:pick(r,'ULQTY'),adv:pick(r,'ADV'),ha:pick(r,'HSDAMT'),dr:pick(r,'DSTNRATE'),toll:pick(r,'TOLLGATE'),do:str(pick(r,'DONO')),ch:str(pick(r,'CHNO')),cr:pick(r,'CHALLANAMT'),dep:iso(pick(r,'DEPOSITDATE')),nd:iso(pick(r,'NEFTDATE')),na:pick(r,'NEFTAMT'),sr:n(D.set.shortRate)};
+  if(D.challans.some(x=>x.truck==c.truck&&x.date==c.date&&x.party==c.party&&String(x.ch||'')==c.ch&&String(x.do||'')==c.do&&n(x.lq)==n(c.lq)&&n(x.uq)==n(c.uq)))return S.skip++;D.challans.push(c);S.ch++});
+ save();alert('Excel import done\nTrucks: '+S.tN+' new, '+S.tU+' updated\nTyres: '+S.ty+' new, '+S.tyU+' updated\nTyre service: '+S.sv+' new\nExpenses: '+S.ex+' new\nChallans: '+S.ch+' new\nSkipped (invalid or duplicate): '+S.skip);go('Data')}
+async function expTemplate(){if(!window.XLSX)return alert('Excel library not found. Put xlsx.full.min.js next to index.html.');
+ const wb=XLSX.utils.book_new(),add=(nm,h)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([h]),nm);
+ add('Trucks',['TRUCK','OWNER','DRIVER','LICENCE','MOBILE','ADDRESS','SALARY','HELPER',...DOCS,'NOTES']);
+ add('Tyres',['TRUCK','DATE FITTED','SERIAL NO','BRAND','SIZE','POSITION','STATUS','FIT KM','REMOVED DATE','REMOVED KM','RATE','REMARKS']);
+ add('Tyre Service',['TRUCK','DATE','TYRE','TYPE','COST','NOTE']);
+ add('Main Expenses',['DATE','TRUCK','TYPE','AMOUNT','NOTE']);
+ add('Challans',['DATE','TRUCK NO','PARTY','FROM','TO','L.QTY','UL.QTY','ADV','HSD AMT','DSTN RATE','TOLL GATE','D.O.NO','CH NO','CHALLAN AMT','DEPOSIT DATE','NEFT DATE','NEFT AMT']);
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Fill the sheets from row 2 and import with Data > Import from Excel. Delete sheets you do not need.'],['Dates: DD-MM-YYYY or YYYY-MM-DD. TRUCK must match the truck number (new trucks are created automatically).'],['Tyres: DATE FITTED, SERIAL NO and RATE are required. POSITION: Front / Rear / Stepney. STATUS: Active / Retread / Scrap.'],['Tyre Service: TYRE is the serial no of an existing tyre of that truck. TYPE e.g. Retread, Puncture, Rotation, Repair.'],['Main Expenses: TYPE one of '+CATS.join(', ')+'. Tyre expenses are not entered here, they come from the Tyres sheet.']]),'Help');
+ await saveFile('truck-import-template.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'base64'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',true)}
+function impXls(file){if(!window.XLSX)return alert('Excel library not loaded.');const r=new FileReader();r.onload=()=>{
+ const ws=XLSX.read(r.result,{type:'array',cellDates:true});if(isAppWb(ws))return impApp(ws);const s=ws.Sheets[ws.SheetNames[0]],a=XLSX.utils.sheet_to_json(s,{header:1,defval:'',raw:true});
+ const hi=a.findIndex(x=>x.some(c=>/^TRUCKNO$/.test(String(c).toUpperCase().replace(/[^A-Z]/g,''))));if(hi<0)return alert('TRUCK NO column not found');
+ const party=(a[0]||[]).find(x=>x)||'',route=String((a[1]||[]).find(x=>x)||''),rp=route.split(/\s+TO\s+/i);
+ const key=a[hi].map(h=>String(h).toUpperCase().replace(/[^A-Z]/g,'')),col=k=>key.indexOf(k);let added=0;
+ a.slice(hi+1).forEach(row=>{const tn=String(row[col('TRUCKNO')]||'').trim().toUpperCase(),d=iso(row[col('DATE')]);if(!tn||!d)return;
+  let t=D.trucks.find(x=>x.no==tn);if(!t){t={id:uid(),no:tn,owner:row[col('OWNERSNAME')]||'',docs:{}};D.trucks.push(t)}
+  const g=k=>col(k)<0?'':row[col(k)];D.challans.push({id:uid(),truck:t.id,date:d,party:String(party),from:rp[0]||'',to:rp[1]||'',lq:g('LQTY'),uq:g('ULQTY'),adv:g('ADV'),ha:g('HSDAMT'),dr:g('DSTNRATE'),toll:g('TOLLGATE'),do:g('DONO'),ch:g('CHNO'),sr:n(D.set.shortRate)});added++});
+ save();alert(added+' challans imported');go('Challans')};r.readAsArrayBuffer(file)}
+async function boot(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ try{if(!localStorage.getItem(K)){const P=pref();if(P){const r=await P.get({key:K});if(r&&r.value){D=JSON.parse(r.value);fix();try{localStorage.setItem(K,r.value)}catch(e){}}}}}catch(e){}
+ go('Firm');try{if(D.trucks.length&&(!D.lastBackup||days(D.lastBackup,today())>7))setTimeout(()=>toast('Backup reminder: export a backup from the Data tab'),600)}catch(e){}}
+boot();
+</script></body></html>
